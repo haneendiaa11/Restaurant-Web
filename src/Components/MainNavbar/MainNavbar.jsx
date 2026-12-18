@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 
 const navigationLinks = [
     { id: "home", label: "Home", destination: "/" },
-    { id: "about", label: "About", destination: "/about" },
-    { id: "contact", label: "Contact", destination: "/contact" },
+    { id: "blog", label: "Blog", destination: "/blog" },
+    { id: "login", label: "Login", destination: "/login" },
     { id: "categories", label: "Categories", destination: "/categories" }
 ];
 

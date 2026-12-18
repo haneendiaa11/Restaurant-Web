@@ -1,6 +1,8 @@
+
 import "./App.css";
 import { useEffect, useState } from "react";
 import { Route, Routes } from "react-router-dom";
+
 import AboutSection from "./Components/AboutSection/AboutSection";
 import HealthySection from "./Components/HealthyIntro/HealthyIntro";
 import HeroSection from "./Components/HeroSection/HeroSection";
@@ -9,6 +11,10 @@ import BenefitsSection from "./Components/BenefitsSection/BenefitsSection";
 import SecondHealthySection from "./Components/HealthyOutro/HealthyOutro";
 import SiteFooter from "./Components/ContactFooter/ContactFooter";
 import LoginPopup from "./Components/LoginModal/LoginModal";
+
+import Blog from "./Components/Blog/Blog";
+import Bloginfo from "./Components/Bloginfo/Bloginfo";
+import Login from "./Components/Login/Login";
 
 function App() {
   const [isLoginOpen, setIsLoginOpen] = useState(false);
@@ -20,15 +26,12 @@ function App() {
   useEffect(() => {
     if (!isLoginOpen) return;
 
-    const rootElement = document.documentElement;
-    const pageBody = document.body;
-
-    rootElement.style.overflow = "hidden";
-    pageBody.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
 
     return () => {
-      rootElement.style.overflow = "";
-      pageBody.style.overflow = "";
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
     };
   }, [isLoginOpen]);
 
@@ -50,12 +53,13 @@ function App() {
             </>
           }
         />
+
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:word" element={<Bloginfo />} />
+        <Route path="/login" element={<Login />} />
       </Routes>
 
-      <LoginPopup
-        Toggle={isLoginOpen}
-        popup={toggleLogin}
-      />
+      <LoginPopup Toggle={isLoginOpen} popup={toggleLogin} />
     </>
   );
 }
