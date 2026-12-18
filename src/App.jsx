@@ -1,61 +1,63 @@
-import './App.css'
-import About from './Components/About/About'
-import Healthy from './Components/Healthy/Healthy'
-import Hero from './Components/Hero/Hero'
-import Navbar from './Components/Navbar/Navbar'
-import Whyus from './Components/Whyus/Whyus'
-import Healthy2 from './Components/Healthy2/Healthy'
-import Footer from './Components/Footer/Footer'
-import Popup from './Components/Popup/Popup'
-import Blog from './Components/Blog/Blog'
-import BlogDetails from './Components/BlogDetails/BlogDetails'
-import Login from './Components/Login/Login'
-import { useState, useEffect } from 'react'
-import { Route, Routes } from 'react-router-dom'
+import "./App.css";
+import { useEffect, useState } from "react";
+import { Route, Routes } from "react-router-dom";
+import AboutSection from "./Components/AboutSection/AboutSection";
+import HealthySection from "./Components/HealthyIntro/HealthyIntro";
+import HeroSection from "./Components/HeroSection/HeroSection";
+import SiteNavbar from "./Components/MainNavbar/MainNavbar";
+import BenefitsSection from "./Components/BenefitsSection/BenefitsSection";
+import SecondHealthySection from "./Components/HealthyOutro/HealthyOutro";
+import SiteFooter from "./Components/ContactFooter/ContactFooter";
+import LoginPopup from "./Components/LoginModal/LoginModal";
 
-//app
 function App() {
-  const [Toggle, setToggle] = useState(false)
-  const popup = () => {
-    setToggle(!Toggle)
-  }
-  useEffect(() => {
-    const html = document.documentElement;
-    const body = document.body;
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
 
-    if (Toggle) {
-      html.style.overflow = "hidden";
-      body.style.overflow = "hidden";
-    }
+  const toggleLogin = () => {
+    setIsLoginOpen((previousState) => !previousState);
+  };
+
+  useEffect(() => {
+    if (!isLoginOpen) return;
+
+    const rootElement = document.documentElement;
+    const pageBody = document.body;
+
+    rootElement.style.overflow = "hidden";
+    pageBody.style.overflow = "hidden";
 
     return () => {
-      html.style.overflow = "";
-      body.style.overflow = "";
+      rootElement.style.overflow = "";
+      pageBody.style.overflow = "";
     };
-  }, [Toggle]);
+  }, [isLoginOpen]);
+
   return (
     <>
-      <Navbar popup={popup} />
+      <SiteNavbar popup={toggleLogin} />
 
       <Routes>
-        <Route path='/' element={
-          <>
-            <Hero />
-            <Healthy />
-            <Whyus />
-            <About popup={popup} />
-            <Healthy2 />
-            <Footer />
-          </>
-        } />
-
-        <Route path='/blog' element={<Blog />} />
-        <Route path="/blog/:word" element={<BlogDetails />} />
-        <Route path='/Login' element={<Login />} />
+        <Route
+          path="/"
+          element={
+            <>
+              <HeroSection />
+              <HealthySection />
+              <BenefitsSection />
+              <AboutSection popup={toggleLogin} />
+              <SecondHealthySection />
+              <SiteFooter />
+            </>
+          }
+        />
       </Routes>
-      <Popup Toggle={Toggle} popup={popup} />
+
+      <LoginPopup
+        Toggle={isLoginOpen}
+        popup={toggleLogin}
+      />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
